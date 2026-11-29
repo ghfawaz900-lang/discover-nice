@@ -2,7 +2,8 @@
 
 Interactive website about the city of **Nice, France**, made for a university **French Day** event.
 
-**Live site:** https://ghfawaz900-lang.github.io/discover-nice/
+**Live site:** https://ghfawaz900-lang.github.io/discover-nice/  
+**QR poster:** https://ghfawaz900-lang.github.io/discover-nice/qr.html
 
 ## Features
 - Home page with a real video of Nice in the background

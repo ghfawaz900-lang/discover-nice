@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DISCOVER NICE — QR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@500;600;700&family=Cairo:wght@600&display=swap" rel="stylesheet" />
+<style>
+  /* VOICE: festive exhibition sign · IDEA: a Riviera postcard you scan · PICTURE: the QR code itself
+     COLOUR: navy, sky blue, white, French-flag red · TYPE: Playfair Display + Inter · LAYOUT: one centred A4 poster */
+  :root { --navy:#0b2545; --blue:#1f6fd1; --sky:#5fb3f0; --red:#ef4135; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #e9f2fb; display: grid; place-items: center; min-height: 100vh; padding: 24px; color: var(--navy); }
+  .poster { width: min(560px, 100%); background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(11,37,69,.18); text-align: center; }
+  .top { background: linear-gradient(160deg, var(--navy), var(--blue)); color: #fff; padding: 34px 28px 30px; position: relative; }
+  .flag { display: inline-flex; width: 54px; height: 36px; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.3); margin-bottom: 14px; }
+  .flag i { flex: 1; } .flag i:nth-child(1){background:#0055a4} .flag i:nth-child(2){background:#fff} .flag i:nth-child(3){background:var(--red)}
+  h1 { font-family: "Playfair Display", Georgia, serif; font-size: 44px; line-height: 1.05; letter-spacing: .02em; }
+  h1 span { color: var(--sky); }
+  .sub { margin-top: 8px; font-size: 17px; opacity: .9; }
+  .qr-wrap { padding: 32px 28px 10px; }
+  #qr { display: inline-block; padding: 16px; border-radius: 20px; border: 3px solid var(--navy); background: #fff; }
+  #qr img, #qr canvas { display: block; width: 280px !important; height: 280px !important; }
+  .scan { font-size: 22px; font-weight: 700; margin-top: 18px; }
+  .scan-ar { font-family: Cairo, sans-serif; font-size: 20px; direction: rtl; color: var(--blue); }
+  .url { margin: 14px auto 0; font-size: 14px; color: #4a5d78; word-break: break-all; }
+  .bottom { padding: 18px 28px 26px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .chip { font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: #eef5fc; }
+  .print { margin-top: 20px; padding: 14px 26px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer; }
+  .fallback { display: none; color: var(--red); font-weight: 600; padding: 20px; }
+  @media print { body { background: #fff; padding: 0; } .poster { box-shadow: none; width: 100%; } .print { display: none; } }
+</style>
+</head>
+<body>
+  <div>
+    <div class="poster">
+      <div class="top">
+        <div class="flag"><i></i><i></i><i></i></div>
+        <h1>DISCOVER <span>NICE</span></h1>
+        <p class="sub">Bienvenue à Nice ! · Côte d'Azur</p>
+      </div>
+      <div class="qr-wrap">
+        <div id="qr"></div>
+        <p class="fallback" id="fallback">QR code needs an internet connection to appear.</p>
+        <p class="scan">📱 Scannez-moi ! Scan me!</p>
+        <p class="scan-ar">امسح الرمز وجرّب الكويز من جوالك</p>
+        <p class="url" id="url"></p>
+      </div>
+      <div class="bottom">
+        <span class="chip">🧭 Explore</span><span class="chip">🥗 Cuisine</span><span class="chip">🎭 Culture</span><span class="chip">❓ Quiz</span><span class="chip">🇫🇷 Vocabulaire</span>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="print" id="printBtn">🖨️ Print / Imprimer</button></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+  {
+    const URL_SITE = "https://ghfawaz900-lang.github.io/discover-nice/";
+    document.getElementById("url").textContent = URL_SITE;
+    if (window.QRCode) {
+      new QRCode(document.getElementById("qr"), { text: URL_SITE, width: 560, height: 560, colorDark: "#0b2545", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+    } else {
+      document.getElementById("qr").style.display = "none";
+      document.getElementById("fallback").style.display = "block";
+    }
+    document.getElementById("printBtn").addEventListener("click", () => { try { window.print(); } catch (e) {} });
+  }
+  </script>
+</body>
+</html>
