@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISCOVER NICE 🇫🇷 — Bienvenue à Nice</title>
+  <meta name="description" content="Discover Nice: an interactive guide to the jewel of the French Riviera — places, food, culture, quiz and vocabulary." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+
+  <!-- Fonts (optional: the site falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-wave"></div>
+      <p class="loader-text">Bienvenue à <span>Nice</span></p>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav>
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="8" r="4"/></svg>
+        </span>
+        <span class="brand-text">DISCOVER <strong>NICE</strong></span>
+        <span class="flag" aria-label="France"><i></i><i></i><i></i></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" data-nav>Accueil</a>
+        <a href="#explore" data-nav>Explorer</a>
+        <a href="#food" data-nav>Cuisine</a>
+        <a href="#culture" data-nav>Culture</a>
+        <a href="#videos" data-nav>Vidéos</a>
+        <a href="#quiz" data-nav class="nav-quiz">Quiz</a>
+        <a href="#vocab" data-nav>Vocabulaire</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark / light mode" title="Dark / Light mode">
+          <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. HOME / HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img class="hero-img" alt="Panorama of Nice and the Baie des Anges seen from the Colline du Château"
+             src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nizza-C%C3%B4te_d%27Azur.jpg/1280px-Nizza-C%C3%B4te_d%27Azur.jpg"
+             onerror="this.classList.add('img-failed')" />
+        <video class="hero-video" id="heroVideo" crossorigin="anonymous" autoplay muted loop playsinline preload="auto"
+               poster="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Nice_-_Port_Lympia.webm/1280px-Nice_-_Port_Lympia.webm.jpg">
+          <source src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Nice_-_Port_Lympia.webm" type="video/webm" />
+          <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Nice_-_Port_Lympia.webm/Nice_-_Port_Lympia.webm.480p.vp9.webm" type="video/webm" />
+        </video>
+        <div class="hero-fallback" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow reveal"><span class="dot"></span> Côte d'Azur · France</p>
+        <h1 class="hero-title reveal">
+          Bienvenue <span class="script">à</span> <span class="accent">Nice!</span>
+        </h1>
+        <p class="hero-sub reveal">
+          Nestled between the Alps and the turquoise Mediterranean, Nice is the sunny capital of the
+          French Riviera — famous for its <strong>Baie des Anges</strong>, its colourful old town, its
+          delicious cuisine and more than <strong>300 days of sunshine</strong> a year.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#explore" class="btn btn-primary btn-lg" data-nav id="startBtn">
+            Start Exploring
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#quiz" class="btn btn-glass btn-lg" data-nav>
+            <svg viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><path d="M12 17h.01"/></svg>
+            Take the Quiz
+          </a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="stat"><span class="stat-num" data-count="300">0</span><span class="stat-plus">+</span><span class="stat-label">sunny days / year</span></div>
+          <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-plus">km</span><span class="stat-label">Promenade des Anglais</span></div>
+          <div class="stat"><span class="stat-num" data-count="1294">0</span><span class="stat-plus"></span><span class="stat-label">first mention of the Carnival</span></div>
+          <div class="stat"><span class="stat-num" data-count="2021">0</span><span class="stat-plus"></span><span class="stat-label">UNESCO World Heritage</span></div>
+        </div>
+      </div>
+
+      <a href="#intro" class="scroll-hint" data-nav aria-label="Scroll down">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro section" id="intro">
+      <div class="container intro-grid">
+        <div class="intro-text reveal">
+          <span class="section-tag">La Perle de la Côte d'Azur</span>
+          <h2 class="section-title">A city of light, sea &amp; colour</h2>
+          <p>
+            Nice is the fifth-largest city in France and the heart of the <em>Alpes-Maritimes</em>.
+            Founded by the Greeks around 350 BC under the name <strong>Nikaia</strong>, it only became
+            French in <strong>1860</strong>. That Italian heritage still lives in its ochre façades,
+            its markets and its cuisine.
+          </p>
+          <p>
+            Painters such as <strong>Henri Matisse</strong> and <strong>Marc Chagall</strong> fell in love
+            with its unique light, and in 2021 UNESCO listed Nice as a World Heritage Site:
+            <em>“Nice, the Winter Resort Town of the Riviera.”</em>
+          </p>
+          <ul class="facts">
+            <li><span class="fact-ico">📍</span><div><b>Location</b><small>South-east France, on the Mediterranean</small></div></li>
+            <li><span class="fact-ico">👥</span><div><b>Population</b><small>About 350,000 “Niçois”</small></div></li>
+            <li><span class="fact-ico">✈️</span><div><b>Airport</b><small>Nice Côte d'Azur — France's 3rd busiest</small></div></li>
+            <li><span class="fact-ico">🗣️</span><div><b>Languages</b><small>French &amp; traditional Niçard</small></div></li>
+          </ul>
+        </div>
+        <div class="intro-visual reveal">
+          <div class="postcard">
+            <div class="media" data-theme-art="sea">
+              <img loading="lazy" alt="The Promenade des Anglais in Nice"
+                   src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Promenade_des_Anglais_in_Nice.jpg/1280px-Promenade_des_Anglais_in_Nice.jpg" />
+            </div>
+            <div class="postcard-stamp">
+              <span>NICE</span><small>06000</small>
+            </div>
+            <p class="postcard-caption">“Greetings from the Baie des Anges!”</p>
+          </div>
+          <div class="floating-badge badge-sun">☀️ 26°C<small>in summer</small></div>
+          <div class="floating-badge badge-sea">🌊 Méditerranée</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. EXPLORE ============ -->
+    <section class="section explore" id="explore">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Explorer Nice</span>
+          <h2 class="section-title">Must-see places</h2>
+          <p class="section-lead">Click on a card to discover more about each iconic place.</p>
+        </div>
+
+        <div class="cards-grid" id="placesGrid"><!-- generated by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. FOOD ============ -->
+    <section class="section food" id="food">
+      <div class="wave-top" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">La Cuisine Niçoise</span>
+          <h2 class="section-title">Taste the Riviera</h2>
+          <p class="section-lead">Sun-kissed vegetables, olive oil and Mediterranean flavours — bon appétit!</p>
+        </div>
+
+        <div class="food-grid" id="foodGrid"><!-- generated --></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CULTURE ============ -->
+    <section class="section culture" id="culture">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">La Culture</span>
+          <h2 class="section-title">Festivals, traditions &amp; art</h2>
+          <p class="section-lead">Nice celebrates life all year long.</p>
+        </div>
+
+        <div class="culture-tabs reveal" role="tablist" id="cultureTabs"><!-- generated --></div>
+        <div class="culture-panel reveal" id="culturePanel"><!-- generated --></div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEOS ============ -->
+    <section class="section videos" id="videos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Nice en vidéo</span>
+          <h2 class="section-title">See Nice come alive</h2>
+          <p class="section-lead">Real videos filmed in Nice · choose a clip below.</p>
+        </div>
+
+        <div class="video-layout reveal">
+          <div class="video-stage">
+            <video id="mainVideo" crossorigin="anonymous" controls playsinline preload="metadata"></video>
+            <div class="video-offline" id="videoOffline">
+              <span>📡</span>
+              <b>Video needs an internet connection</b>
+              <small>Connect the laptop to Wi-Fi to watch the real videos of Nice.</small>
+            </div>
+            <div class="video-caption">
+              <div>
+                <span class="section-tag" id="videoTag"></span>
+                <h3 id="videoTitle"></h3>
+                <p id="videoDesc"></p>
+              </div>
+            </div>
+          </div>
+          <div class="video-list" id="videoList"><!-- generated --></div>
+        </div>
+        <p class="video-credit">Videos: Wikimedia Commons contributors (CC BY / CC BY-SA / CC0).</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. QUIZ ============ -->
+    <section class="section quiz-section" id="quiz">
+      <div class="quiz-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal light-head">
+          <span class="section-tag">Le Grand Quiz</span>
+          <h2 class="section-title">How well do you know Nice?</h2>
+          <p class="section-lead">10 questions · 10 points each · Can you get a perfect score?</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quizCard">
+
+          <!-- Start screen -->
+          <div class="quiz-screen active" id="quizStart">
+            <div class="quiz-emoji">🧭</div>
+            <h3>Prêt ? Ready?</h3>
+            <p>Answer 10 multiple-choice questions about Nice. You get <b>10 points</b> for each correct answer, and a <b>bonus</b> for answer streaks!</p>
+            <div class="quiz-rules">
+              <span>❓ 10 questions</span><span>🅰️ 4 options</span><span>🔥 Streak bonus</span>
+            </div>
+            <button class="btn btn-primary btn-lg" id="quizStartBtn">
+              Commencer le quiz
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+
+          <!-- Question screen -->
+          <div class="quiz-screen" id="quizPlay">
+            <div class="quiz-top">
+              <div class="quiz-meta">
+                <span class="q-count" id="qCount">Question 1 / 10</span>
+                <span class="q-streak" id="qStreak">🔥 0</span>
+                <span class="q-score" id="qScore">⭐ 0 pts</span>
+              </div>
+              <div class="quiz-progress"><div class="quiz-progress-bar" id="qProgress"></div></div>
+            </div>
+
+            <h3 class="q-text" id="qText">…</h3>
+            <div class="q-options" id="qOptions"></div>
+
+            <div class="q-feedback" id="qFeedback" aria-live="polite"></div>
+
+            <div class="quiz-bottom">
+              <button class="btn btn-ghost" id="quizQuitBtn">Quit</button>
+              <button class="btn btn-primary" id="quizNextBtn" disabled>
+                Next
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Result screen -->
+          <div class="quiz-screen" id="quizResult">
+            <div class="result-ring">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" id="resultRing" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="ring-label">
+                <span id="resultCorrect">0</span><small>/ 10</small>
+              </div>
+            </div>
+            <h3 id="resultTitle">Bravo !</h3>
+            <p id="resultMsg">…</p>
+            <div class="result-stats">
+              <div><b id="resultPoints">0</b><small>points</small></div>
+              <div><b id="resultBest">0</b><small>best streak</small></div>
+              <div><b id="resultHigh">0</b><small>high score</small></div>
+            </div>
+            <div class="result-review" id="resultReview"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary btn-lg" id="quizAgainBtn">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Play Again
+              </button>
+              <a href="#vocab" class="btn btn-ghost btn-lg" data-nav>Learn vocabulary →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. VOCABULARY ============ -->
+    <section class="section vocab" id="vocab">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Le Vocabulaire</span>
+          <h2 class="section-title">Speak like a Niçois</h2>
+          <p class="section-lead">Tap a card to flip it · Press 🔊 to hear the French pronunciation.</p>
+        </div>
+
+        <div class="vocab-tools reveal">
+          <button class="chip active" data-vmode="all">Show all</button>
+          <button class="chip" data-vmode="flip">Flip all</button>
+          <button class="chip" data-vmode="shuffle">Shuffle</button>
+        </div>
+
+        <div class="vocab-grid" id="vocabGrid"><!-- generated --></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. FINAL ============ -->
+    <section class="final" id="final">
+      <div class="final-media">
+        <img loading="lazy" alt="Nice at night along the Baie des Anges"
+             src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Nice-night-view-with-blurred-cars_1200x900.jpg"
+             onerror="this.classList.add('img-failed')" />
+        <div class="hero-fallback sunset" aria-hidden="true"></div>
+        <div class="final-overlay"></div>
+      </div>
+      <div class="container final-content">
+        <div class="final-flag reveal"><i></i><i></i><i></i></div>
+        <h2 class="final-title reveal">Merci d'avoir visité Nice!</h2>
+        <p class="final-sub reveal">Nice vous attend!</p>
+        <p class="final-small reveal">Thank you for visiting · شكراً لزيارتكم</p>
+        <button class="btn btn-light btn-lg reveal" id="restartBtn">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Restart the journey
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><b>DISCOVER NICE</b> 🇫🇷 — French Day University Project</p>
+      <p class="credits">Photos: Wikimedia Commons contributors (CC BY-SA). Works offline with built-in illustrations.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close icon-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-media media" id="modalMedia"></div>
+      <div class="modal-body">
+        <span class="section-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-en" id="modalEn"></p>
+        <p id="modalText"></p>
+        <ul class="modal-facts" id="modalFacts"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast + confetti -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <button class="to-top icon-btn" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
